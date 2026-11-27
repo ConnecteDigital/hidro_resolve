@@ -22,6 +22,6 @@ npm run build    # gera dist/
 | Fotos dos serviços | `fotos/<serviço>/` (ver `fotos/README.md`) |
 | Logo (PNG sem fundo) | `src/assets/logo.png` (site) e `public/logo.png` (Google/compartilhamento) |
 
-Cada serviço vira `/servicos/<slug>/`, cada cidade vira `/desentupidora-em-<slug>/` e cada post vira `/blog/<arquivo>/`. O sitemap é gerado automaticamente.
+Cada serviço vira `/servicos/<slug>/`, cada cidade vira `/desentupidora-em-<slug>/`, cada bairro vira `/desentupidora-em-<cidade>/<bairro>/` e cada post vira `/blog/<arquivo>/`. O sitemap é gerado automaticamente.
 
 A Tag do Google e o GTM só são instalados quando os IDs forem preenchidos em `src/data/site.ts`.
