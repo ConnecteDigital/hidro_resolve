@@ -1,14 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CtaButtons from '../../components/CtaButtons.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import FaqList from '../../components/FaqList.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
+import HeroLocal from '../../components/HeroLocal.astro';
+import TrustStrip from '../../components/TrustStrip.astro';
+import ServicosSecao from '../../components/ServicosSecao.astro';
+import ComoFunciona from '../../components/ComoFunciona.astro';
+import PorQue from '../../components/PorQue.astro';
+import PostsRecentes from '../../components/PostsRecentes.astro';
 import Icon from '../../components/Icon.astro';
-import { Image } from 'astro:assets';
 import { site } from '../../data/site';
-import { servicos } from '../../data/servicos';
 import { cidadePath } from '../../data/cidades';
 import { todosBairros, bairroPath, bairrosProximos, semente, type Bairro } from '../../data/bairros';
 import { fotoDoServico } from '../../data/fotos';
@@ -59,6 +61,7 @@ const p3 = pick(detalhes, 2);
 const proximos = bairrosProximos(bairro, 8);
 const fotos = ['desentupimento-de-esgoto', 'hidrojateamento', 'limpeza-de-fossa', 'desentupimento-de-rede-de-esgoto', 'desentupimento-de-cano'];
 const fotoHero = fotoDoServico(pick(fotos));
+const fotoSobre = fotoDoServico(pick(fotos, 1));
 
 const faq = [
   {
@@ -95,34 +98,17 @@ const descricoes = [
   description={pick(descricoes)}
   schema={[faqSchema(faq), breadcrumbSchema(crumbs)]}
 >
-  <section class="hero hero-home hero-local">
-    {
-      fotoHero && (
-        <Image class="hero-bg" src={fotoHero.src} alt="" widths={[480, 800, 1200, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
-      )
-    }
-    <div class="container hero-center">
-      <Breadcrumbs items={crumbs} />
-      <span class="eyebrow">{b} · {c} - SP · Atendimento 24h</span>
-      <h1>Desentupidora em {b}, {c}: <em>chegamos em até {m} minutos</em></h1>
-      <p class="hero-lead">Pia, vaso, ralo, esgoto ou fossa cheia no bairro {b}? Resolvemos agora, a qualquer hora, sem quebra-quebra.</p>
-      <CtaButtons message={msg} />
-      <ul class="hero-badges">
-        <li><Icon name="clock" size={22} /> <span>Atendimento 24h</span></li>
-        <li><Icon name="bolt" size={22} /> <span>Chegada em até {m} min</span></li>
-        <li><Icon name="truck" size={22} /> <span>Limpa fossa</span></li>
-      </ul>
-    </div>
-  </section>
+  <HeroLocal
+    crumbs={crumbs}
+    eyebrow={`${b} · ${c} - SP · Atendimento 24h`}
+    lead={`Pia, vaso, ralo, esgoto ou fossa cheia no bairro ${b}? Resolvemos agora, a qualquer hora, sem quebra-quebra.`}
+    message={msg}
+    foto={fotoHero}
+  >
+    Desentupidora em {b}, {c}: <em>chegamos em até {m} minutos</em>
+  </HeroLocal>
 
-  <section class="trust" aria-label="Diferenciais">
-    <div class="container trust-grid">
-      <div class="trust-item"><Icon name="clock" size={34} /><div><strong>24 horas</strong><span>Todos os dias, inclusive feriados</span></div></div>
-      <div class="trust-item"><Icon name="bolt" size={34} /><div><strong>{m} minutos</strong><span>Tempo de chegada em {b}</span></div></div>
-      <div class="trust-item"><Icon name="jet" size={34} /><div><strong>Sem quebra-quebra</strong><span>Máquinas e hidrojateamento</span></div></div>
-      <div class="trust-item"><Icon name="pin" size={34} /><div><strong>{b}</strong><span>{c} - SP</span></div></div>
-    </div>
-  </section>
+  <TrustStrip chegada={`Tempo de chegada em ${b}`} localTitulo={b} localTexto={`${c} - SP`} />
 
   <section class="section">
     <div class="container content-grid">
@@ -146,42 +132,20 @@ const descricoes = [
     </div>
   </section>
 
-  <section class="section section-soft">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Serviços em {b}</span>
-        <h2>Serviços de desentupidora no bairro {b}</h2>
-        <p>Da pia entupida à limpeza de fossa: desentupimos e limpamos toda a parte de esgoto da sua casa, condomínio ou empresa.</p>
-      </div>
-      <div class="services-grid">
-        {servicos.map((sv) => <ServiceCard servico={sv} />)}
-      </div>
-    </div>
-  </section>
+  <ServicosSecao
+    eyebrow={`Serviços em ${b}`}
+    titulo={`Serviços de desentupidora no bairro ${b}`}
+  />
 
-  <section class="section section-dark">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Como funciona</span>
-        <h2>Do chamado ao esgoto correndo</h2>
-        <p>Sem enrolação: você chama, a gente chega no bairro {b} e desentope.</p>
-      </div>
-      <div class="steps">
-        <div class="step-card">
-          <h3>Chame no WhatsApp ou ligue</h3>
-          <p>Conte o que está acontecendo. Se puder, mande uma foto ou um vídeo do problema.</p>
-        </div>
-        <div class="step-card">
-          <h3>Chegamos em até {m} minutos</h3>
-          <p>A equipe sai na hora para o seu endereço em {b}, com o equipamento certo para o seu caso.</p>
-        </div>
-        <div class="step-card">
-          <h3>Desentupido e testado</h3>
-          <p>Desobstruímos, testamos o escoamento na sua frente e deixamos o local limpo.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <ComoFunciona lugar={b} />
+
+  <PorQue
+    titulo={`Desentupidora de confiança no bairro ${b}`}
+    texto={`Equipe preparada para resolver no bairro ${b} desde um ralo entupido até a limpeza de rede de condomínio e o esgotamento de fossa.`}
+    foto={fotoSobre}
+  />
+
+  <CtaBand title={`Entupiu no bairro ${b}? Chame agora`} message={msg} />
 
   <section class="section section-soft">
     <div class="container">
@@ -199,7 +163,9 @@ const descricoes = [
     </div>
   </section>
 
-  <section class="section">
+  <PostsRecentes />
+
+  <section class="section section-soft">
     <div class="container" style="max-width: 860px">
       <div class="section-head">
         <span class="eyebrow">Dúvidas frequentes</span>

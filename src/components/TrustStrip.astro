@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+interface Props {
+  chegada?: string;
+  localTitulo: string;
+  localTexto: string;
+}
+const { chegada = 'Tempo de chegada', localTitulo, localTexto } = Astro.props;
+---
+
+<section class="trust" aria-label="Diferenciais">
+  <div class="container trust-grid">
+    <div class="trust-item"><Icon name="clock" size={34} /><div><strong>24 horas</strong><span>Todos os dias, inclusive feriados</span></div></div>
+    <div class="trust-item"><Icon name="bolt" size={34} /><div><strong>{site.arrivalMinutes} minutos</strong><span>{chegada}</span></div></div>
+    <div class="trust-item"><Icon name="jet" size={34} /><div><strong>Sem quebra-quebra</strong><span>Máquinas e hidrojateamento</span></div></div>
+    <div class="trust-item"><Icon name="pin" size={34} /><div><strong>{localTitulo}</strong><span>{localTexto}</span></div></div>
+  </div>
+</section>

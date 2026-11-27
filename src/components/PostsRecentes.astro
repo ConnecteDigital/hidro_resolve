@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  titulo?: string;
+}
+const { titulo = 'Dicas contra entupimento' } = Astro.props;
+const posts = (await getCollection('blog')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime()).slice(0, 3);
+---
+
+{
+  posts.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Blog</span>
+          <h2>{titulo}</h2>
+        </div>
+        <div class="posts">
+          {posts.map((p) => (
+            <a class="post-card" href={`/blog/${p.id}/`}>
+              <time datetime={p.data.data.toISOString()}>{p.data.data.toLocaleDateString('pt-BR')}</time>
+              <h3>{p.data.titulo}</h3>
+              <p>{p.data.descricao}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

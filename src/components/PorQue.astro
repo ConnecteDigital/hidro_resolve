@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { fotoDoServico, type Foto } from '../data/fotos';
+
+interface Props {
+  titulo?: string;
+  texto?: string;
+  foto?: Foto;
+}
+const {
+  titulo = 'Desentupidora de confiança, a qualquer hora',
+  texto = 'Equipe preparada para resolver desde um ralo entupido até a limpeza de rede de condomínio e o esgotamento de fossa.',
+  foto = fotoDoServico('hidrojateamento'),
+} = Astro.props;
+const m = site.arrivalMinutes;
+---
+
+<section class="section">
+  <div class:list={['container', { 'about-grid': foto }]}>
+    {
+      foto && (
+        <div class="about-photo">
+          <Image src={foto.src} alt={foto.alt} widths={[400, 600, 800]} sizes="(max-width: 900px) 100vw, 460px" />
+        </div>
+      )
+    }
+    <div>
+      <div class="section-head">
+        <span class="eyebrow">Por que a Hidro Resolve</span>
+        <h2>{titulo}</h2>
+        <p>{texto}</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <Icon name="clock" size={30} />
+          <div><h3>Plantão 24 horas</h3><p>Entupimento não espera horário comercial. Atendemos de madrugada, fins de semana e feriados.</p></div>
+        </div>
+        <div class="feature">
+          <Icon name="bolt" size={30} />
+          <div><h3>Chegamos em {m} minutos</h3><p>Atendimento emergencial: em até {m} minutos a equipe está na sua porta.</p></div>
+        </div>
+        <div class="feature">
+          <Icon name="jet" size={30} />
+          <div><h3>Equipamento certo</h3><p>Máquinas de cabo rotativo, hidrojateamento e caminhão limpa fossa para cada tipo de serviço.</p></div>
+        </div>
+        <div class="feature">
+          <Icon name="check" size={30} />
+          <div><h3>Sem quebra-quebra</h3><p>Desentupimos por dentro da tubulação. Só abrimos piso ou parede quando não há outro jeito, e com o seu aceite.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

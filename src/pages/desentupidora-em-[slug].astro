@@ -1,16 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CtaButtons from '../components/CtaButtons.astro';
 import CtaBand from '../components/CtaBand.astro';
 import FaqList from '../components/FaqList.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import { site } from '../data/site';
-import { servicos } from '../data/servicos';
-import { cidades, cidadePath, type Cidade } from '../data/cidades';
-import { breadcrumbSchema, faqSchema } from '../data/schema';
 import Icon from '../components/Icon.astro';
-import { bairrosDaCidade, bairroPath } from '../data/bairros';
+import HeroLocal from '../components/HeroLocal.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import ServicosSecao from '../components/ServicosSecao.astro';
+import ComoFunciona from '../components/ComoFunciona.astro';
+import PorQue from '../components/PorQue.astro';
+import PostsRecentes from '../components/PostsRecentes.astro';
+import { site } from '../data/site';
+import { cidades, cidadePath, type Cidade } from '../data/cidades';
+import { bairrosDaCidade, bairroPath, semente } from '../data/bairros';
+import { fotoDoServico } from '../data/fotos';
+import { breadcrumbSchema, faqSchema } from '../data/schema';
 
 export function getStaticPaths() {
   return cidades.map((cidade) => ({ params: { slug: cidade.slug }, props: { cidade } }));
@@ -21,107 +25,132 @@ interface Props {
 }
 
 const { cidade } = Astro.props;
+const c = cidade.nome;
+const m = site.arrivalMinutes;
 const path = cidadePath(cidade);
+const bairros = bairrosDaCidade(cidade);
+const s = semente(cidade.slug);
+
 const crumbs = [
   { name: 'Início', path: '/' },
   { name: 'Cidades atendidas', path: '/areas-atendidas/' },
-  { name: `Desentupidora em ${cidade.nome}`, path },
+  { name: `Desentupidora em ${c}`, path },
 ];
+
+const vizinhasComPagina = cidade.vizinhas
+  .map((nome) => cidades.find((x) => x.nome === nome))
+  .filter((x): x is Cidade => Boolean(x));
+const outrasCidades = cidades.filter((x) => x.slug !== cidade.slug);
+
+const fotos = ['desentupimento-de-esgoto', 'hidrojateamento', 'limpeza-de-fossa', 'desentupimento-de-rede-de-esgoto', 'desentupimento-de-cano'];
+const fotoHero = fotoDoServico(fotos[s % fotos.length]);
+const fotoSobre = fotoDoServico(fotos[(s + 1) % fotos.length]);
+
 const faq = [
   {
-    q: `A desentupidora atende em ${cidade.nome} 24 horas?`,
-    a: `Sim. Atendemos ${cidade.nome} 24 horas por dia, inclusive madrugadas, fins de semana e feriados.`,
+    q: `A desentupidora atende em ${c} 24 horas?`,
+    a: `Sim. Atendemos ${c} 24 horas por dia, 7 dias por semana, inclusive madrugadas, fins de semana e feriados.`,
   },
   {
-    q: `Em quanto tempo vocês chegam em ${cidade.nome}?`,
-    a: `Chegamos em até ${site.arrivalMinutes} minutos em ${cidade.nome}.`,
+    q: `Em quanto tempo vocês chegam em ${c}?`,
+    a: `Nossa equipe chega em até ${m} minutos em ${c}.`,
   },
   {
-    q: `Vocês fazem limpa fossa em ${cidade.nome}?`,
-    a: `Sim. Fazemos limpeza de fossa séptica e sumidouro em casas, chácaras, condomínios e empresas de ${cidade.nome}, além de limpeza de caixa de gordura.`,
+    q: `Quais bairros de ${c} vocês atendem?`,
+    a:
+      bairros.length > 0
+        ? `Atendemos todos os bairros de ${c}, como ${bairros.slice(0, 6).map((x) => x.nome).join(', ')} e muitos outros.`
+        : `Atendemos todos os bairros de ${c}, da área central à zona rural.`,
+  },
+  {
+    q: `Vocês fazem limpa fossa em ${c}?`,
+    a: `Sim. Fazemos limpeza de fossa séptica e sumidouro com caminhão a vácuo em casas, chácaras, condomínios e empresas de ${c}, além de limpeza de caixa de gordura.`,
+  },
+  {
+    q: 'Precisa quebrar piso ou parede para desentupir?',
+    a: 'Na grande maioria dos casos, não. Usamos máquinas rotativas e hidrojateamento, que alcançam a obstrução por dentro da tubulação.',
   },
   {
     q: `Atendem também ${cidade.vizinhas.slice(0, 2).join(' e ')}?`,
-    a: `Sim. Além de ${cidade.nome}, atendemos ${cidade.vizinhas.join(', ')} e toda a região de Campinas.`,
+    a: `Sim. Além de ${c}, atendemos ${cidade.vizinhas.join(', ')} e toda a região de Campinas.`,
   },
 ];
-const outrasCidades = cidades.filter((c) => c.slug !== cidade.slug);
-const vizinhasComPagina = cidade.vizinhas
-  .map((nome) => cidades.find((c) => c.nome === nome))
-  .filter((c): c is Cidade => Boolean(c));
-const msg = `Olá! Vim pelo site e preciso de uma desentupidora em ${cidade.nome}.`;
-const bairros = bairrosDaCidade(cidade);
+
+const msg = `Olá! Vim pelo site e preciso de uma desentupidora em ${c}.`;
 ---
 
 <Base
-  title={`Desentupidora em ${cidade.nome} 24h | Chegamos em ${site.arrivalMinutes} min | Hidro Resolve`}
-  description={`Desentupidora em ${cidade.nome} 24 horas: pia, vaso, ralo, esgoto, coluna, hidrojateamento, limpa fossa e caixa de gordura. Atendimento emergencial, chegamos em até ${site.arrivalMinutes} minutos.`}
+  title={`Desentupidora em ${c} 24h | Chegamos em ${m} min | Hidro Resolve`}
+  description={`Desentupidora em ${c} 24 horas: pia, vaso, ralo, esgoto, coluna, hidrojateamento, limpa fossa e caixa de gordura. Atendimento emergencial, chegamos em até ${m} minutos.`}
   schema={[faqSchema(faq), breadcrumbSchema(crumbs)]}
 >
-  <section class="hero page-hero">
-    <div class="container">
-      <Breadcrumbs items={crumbs} />
-      <span class="eyebrow">{cidade.nome} - SP · Atendimento 24h</span>
-      <h1>Desentupidora em {cidade.nome} 24 horas</h1>
-      <p class="hero-lead">
-        Precisa de desentupidora em {cidade.nome}? A Hidro Resolve atende 24 horas e chega em até {site.arrivalMinutes} minutos
-        para desentupir pia, vaso, ralo e esgoto e fazer limpeza de fossa e caixa de gordura.
-      </p>
-      <CtaButtons message={msg} />
-    </div>
-  </section>
+  <HeroLocal
+    crumbs={crumbs}
+    eyebrow={`${c} - SP · Desentupidora e limpa fossa`}
+    lead={`Pia, vaso, ralo, esgoto ou fossa cheia em ${c}? Resolvemos agora, a qualquer hora, sem quebra-quebra.`}
+    message={msg}
+    foto={fotoHero}
+  >
+    Desentupidora em {c} 24 horas: <em>chegamos em até {m} minutos</em>
+  </HeroLocal>
+
+  <TrustStrip
+    chegada={`Tempo de chegada em ${c}`}
+    localTitulo={c}
+    localTexto={bairros.length > 0 ? `${bairros.length} bairros atendidos` : 'Toda a cidade'}
+  />
 
   <section class="section">
     <div class="container content-grid">
       <article class="prose">
-        <h2>Desentupidora 24h em {cidade.nome}</h2>
+        <span class="eyebrow">Desentupidora em {c}</span>
+        <h2>Desentupidora 24h em {c}</h2>
         <p>{cidade.sobre}</p>
         <p>
           Atendemos {bairros.length > 0 ? <>bairros como {bairros.slice(0, 8).map((x, i) => <><a href={bairroPath(x)}>{x.nome}</a>{i < Math.min(bairros.length, 8) - 1 ? ', ' : ''}</>)} e </> : null}toda a cidade de
-          {' '}{cidade.nome}, além das cidades vizinhas:{' '}
+          {' '}{c}, além das cidades vizinhas:{' '}
           {cidade.vizinhas.map((nome, i) => {
-            const c = vizinhasComPagina.find((v) => v.nome === nome);
+            const v = vizinhasComPagina.find((x) => x.nome === nome);
             const sep = i < cidade.vizinhas.length - 1 ? ', ' : '.';
-            return c ? <><a href={cidadePath(c)}>{nome}</a>{sep}</> : <>{nome}{sep}</>;
+            return v ? <><a href={cidadePath(v)}>{nome}</a>{sep}</> : <>{nome}{sep}</>;
           })}
           {' '}Assim que você chama, a equipe já sai para o endereço.
         </p>
-
-        <h2>O que fazemos em {cidade.nome}</h2>
-        <ul>
-          {servicos.map((s) => (
-            <li><a href={`/servicos/${s.slug}/`}>{s.nome}</a> em {cidade.nome}</li>
-          ))}
-        </ul>
-
-        <h2>Perguntas frequentes</h2>
-        <FaqList items={faq} />
       </article>
-
       <aside class="sidebar">
         <div class="side-card">
-          <h2>Desentupidora em {cidade.nome} agora</h2>
-          <p>Fale com a gente e receba atendimento em até {site.arrivalMinutes} minutos.</p>
+          <h2>Desentupidora em {c} agora</h2>
+          <p>Fale com a gente e receba atendimento em até {m} minutos.</p>
           <CtaButtons message={msg} size="md" />
-        </div>
-        <div class="side-list">
-          <h2>Outras cidades</h2>
-          <ul>
-            {outrasCidades.map((c) => <li><a href={cidadePath(c)}>Desentupidora em {c.nome}</a></li>)}
-          </ul>
         </div>
       </aside>
     </div>
   </section>
 
+  <ServicosSecao
+    eyebrow={`Serviços em ${c}`}
+    titulo={`Serviços de desentupidora em ${c}`}
+    texto={`Da pia entupida à limpeza de fossa: desentupimos e limpamos toda a parte de esgoto da sua casa, condomínio ou empresa em ${c}.`}
+  />
+
+  <ComoFunciona lugar={c} />
+
+  <PorQue
+    titulo={`Desentupidora de confiança em ${c}, a qualquer hora`}
+    texto={`Equipe preparada para resolver em ${c} desde um ralo entupido até a limpeza de rede de condomínio e o esgotamento de fossa.`}
+    foto={fotoSobre}
+  />
+
+  <CtaBand title={`Entupiu em ${c}? Chame agora`} message={msg} />
+
   {
     bairros.length > 0 && (
-      <section class="section" id="bairros">
+      <section class="section section-soft" id="bairros">
         <div class="container">
           <div class="section-head">
             <span class="eyebrow">Bairros atendidos</span>
-            <h2>Desentupidora nos bairros de {cidade.nome}</h2>
-            <p>Atendemos todos os bairros de {cidade.nome} 24 horas. Escolha o seu bairro:</p>
+            <h2>Desentupidora nos bairros de {c}</h2>
+            <p>Atendemos todos os bairros de {c} 24 horas. Escolha o seu bairro:</p>
           </div>
           <ul class="bairros-grid">
             {bairros.map((x) => (
@@ -133,17 +162,32 @@ const bairros = bairrosDaCidade(cidade);
     )
   }
 
-  <section class="section section-soft">
+  <section class="section" id="cidades">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Serviços em {cidade.nome}</span>
-        <h2>Serviços de desentupidora em {cidade.nome}</h2>
+        <span class="eyebrow">Outras cidades</span>
+        <h2>Também atendemos perto de {c}</h2>
+        <p>A Hidro Resolve atende toda a região do DDD 19.</p>
       </div>
-      <div class="services-grid">
-        {servicos.map((s) => <ServiceCard servico={s} />)}
-      </div>
+      <ul class="bairros-grid">
+        {[...vizinhasComPagina, ...outrasCidades.filter((x) => !vizinhasComPagina.includes(x))].map((x) => (
+          <li><a href={cidadePath(x)}><Icon name="pin" size={16} /> Desentupidora em {x.nome}</a></li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <CtaBand title={`Desentupidora em ${cidade.nome} agora`} message={msg} />
+  <PostsRecentes />
+
+  <section class="section section-soft">
+    <div class="container" style="max-width: 860px">
+      <div class="section-head">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2>Perguntas sobre desentupidora em {c}</h2>
+      </div>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <CtaBand title={`Precisa de uma desentupidora em ${c} agora?`} message={msg} />
 </Base>

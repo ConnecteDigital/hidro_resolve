@@ -1,0 +1,33 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  lugar?: string;
+}
+const { lugar } = Astro.props;
+const m = site.arrivalMinutes;
+---
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Do chamado ao esgoto correndo</h2>
+      <p>Sem enrolação: você chama, a gente chega{lugar ? ` em ${lugar}` : ''} e desentope.</p>
+    </div>
+    <div class="steps">
+      <div class="step-card">
+        <h3>Chame no WhatsApp ou ligue</h3>
+        <p>Conte o que está acontecendo. Se puder, mande uma foto ou um vídeo do problema.</p>
+      </div>
+      <div class="step-card">
+        <h3>Chegamos em até {m} minutos</h3>
+        <p>Assim que você chama, a equipe já sai para o seu endereço{lugar ? ` em ${lugar}` : ''} com o equipamento certo para o seu caso.</p>
+      </div>
+      <div class="step-card">
+        <h3>Desentupido e testado</h3>
+        <p>Desobstruímos, testamos o escoamento na sua frente e deixamos o local limpo.</p>
+      </div>
+    </div>
+  </div>
+</section>

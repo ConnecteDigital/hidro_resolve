@@ -1,0 +1,28 @@
+---
+import ServiceCard from './ServiceCard.astro';
+import { servicos } from '../data/servicos';
+
+interface Props {
+  eyebrow?: string;
+  titulo?: string;
+  texto?: string;
+}
+const {
+  eyebrow = 'Nossos serviços',
+  titulo = 'Serviços de desentupidora',
+  texto = 'Da pia entupida à limpeza de fossa: desentupimos e limpamos toda a parte de esgoto da sua casa, condomínio ou empresa.',
+} = Astro.props;
+---
+
+<section class="section section-soft" id="servicos">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2>{titulo}</h2>
+      <p>{texto}</p>
+    </div>
+    <div class="services-grid">
+      {servicos.map((s) => <ServiceCard servico={s} />)}
+    </div>
+  </div>
+</section>

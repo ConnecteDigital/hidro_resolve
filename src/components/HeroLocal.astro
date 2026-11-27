@@ -1,0 +1,38 @@
+---
+// Topo com foto de fundo, usado na home, nas cidades e nos bairros. O título (h1) vem pelo slot.
+import { Image } from 'astro:assets';
+import Breadcrumbs from './Breadcrumbs.astro';
+import CtaButtons from './CtaButtons.astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import type { Foto } from '../data/fotos';
+
+interface Props {
+  eyebrow: string;
+  lead: string;
+  message?: string;
+  crumbs?: { name: string; path: string }[];
+  foto?: Foto;
+}
+const { eyebrow, lead, message, crumbs, foto } = Astro.props;
+---
+
+<section class:list={['hero', 'hero-home', { 'hero-local': crumbs }]}>
+  {
+    foto && (
+      <Image class="hero-bg" src={foto.src} alt="" widths={[480, 800, 1200, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
+    )
+  }
+  <div class="container hero-center">
+    {crumbs && <Breadcrumbs items={crumbs} />}
+    <span class="eyebrow">{eyebrow}</span>
+    <h1><slot /></h1>
+    <p class="hero-lead">{lead}</p>
+    <CtaButtons message={message} />
+    <ul class="hero-badges">
+      <li><Icon name="clock" size={22} /> <span>Atendimento 24h</span></li>
+      <li><Icon name="bolt" size={22} /> <span>Chegada em até {site.arrivalMinutes} min</span></li>
+      <li><Icon name="truck" size={22} /> <span>Limpa fossa</span></li>
+    </ul>
+  </div>
+</section>
