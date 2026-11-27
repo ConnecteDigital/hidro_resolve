@@ -1,5 +1,5 @@
 {
-  "Campinas": [
+  "campinas": [
     "Centro",
     "Cambuí",
     "Taquaral",
@@ -41,7 +41,7 @@
     "Recanto dos Dourados",
     "Parque Rural Fazenda Santa Cândida"
   ],
-  "Valinhos": [
+  "valinhos": [
     "Centro",
     "Macuco",
     "Vale Verde",
@@ -83,7 +83,7 @@
     "Jardim Novo Mundo",
     "Jardim América II"
   ],
-  "Vinhedo": [
+  "vinhedo": [
     "Centro",
     "Capela",
     "Pinheirinho",
@@ -105,7 +105,7 @@
     "Buracão",
     "Cachoeira"
   ],
-  "Hortolândia": [
+  "hortolandia": [
     "Jardim Amanda II",
     "Jardim Rosolém",
     "Jardim Santa Clara do Lago I",
@@ -147,7 +147,7 @@
     "Jardim Veccon Moradas",
     "Jardim Bela Vista"
   ],
-  "Sumaré": [
+  "sumare": [
     "Centro",
     "Jardim Nova Veneza",
     "Jardim Picerno I",
@@ -189,7 +189,7 @@
     "Jardim Nova Aurora",
     "Jardim das Oliveiras"
   ],
-  "Paulínia": [
+  "paulinia": [
     "João Aranha",
     "Morumbi",
     "Betel",
@@ -229,7 +229,7 @@
     "São Domingos",
     "Belvedere do Lago"
   ],
-  "Indaiatuba": [
+  "indaiatuba": [
     "Centro",
     "Cidade Nova",
     "Jardim Morada do Sol",
@@ -271,7 +271,7 @@
     "Residencial Milano",
     "Reserva Petrus"
   ],
-  "Americana": [
+  "americana": [
     "Centro",
     "Praia Azul",
     "São Vito",
@@ -313,7 +313,7 @@
     "Jardim Villagio II",
     "Iate Clube de Campinas"
   ],
-  "Nova Odessa": [
+  "nova-odessa": [
     "Centro",
     "Parque Jardim Atlântica",
     "Parque Fortaleza",
@@ -355,7 +355,7 @@
     "Recanto da Fazenda",
     "Jardim Conceição"
   ],
-  "Santa Bárbara d'Oeste": [
+  "santa-barbara-d-oeste": [
     "Centro",
     "Chácaras de Recreio Cruzeiro do Sul",
     "Jardim Dona Regina",
@@ -397,7 +397,7 @@
     "Vila Oliveira",
     "Cidade Nova"
   ],
-  "Jaguariúna": [
+  "jaguariuna": [
     "Centro",
     "Jardim Cruzeiro do Sul",
     "Reserva Santa Izabel",
@@ -439,7 +439,7 @@
     "José Jacques Oliveira Germano",
     "Guedes"
   ],
-  "Itatiba": [
+  "itatiba": [
     "Centro",
     "Vivendas do Engenho D'Água",
     "Parque São Francisco",
@@ -481,7 +481,7 @@
     "Parque São Gabriel",
     "Terra Nova"
   ],
-  "Louveira": [
+  "louveira": [
     "Centro",
     "Monterrey",
     "Villaggio Capríccio",
@@ -523,7 +523,7 @@
     "Parque dos Estados",
     "Jardim Lago Azul"
   ],
-  "Monte Mor": [
+  "monte-mor": [
     "Centro",
     "Parque Residencial São Clemente",
     "Jardim Paulista",
@@ -565,7 +565,7 @@
     "Vila Magal",
     "Jardim Capuavinha"
   ],
-  "Artur Nogueira": [
+  "artur-nogueira": [
     "Centro",
     "Parque Residencial Itamaraty",
     "Parque das Flores",
@@ -607,7 +607,7 @@
     "Jardim Planalto",
     "Jardim Paraíso"
   ],
-  "Cosmópolis": [
+  "cosmopolis": [
     "Centro",
     "Bela Vista IV",
     "Parque Dona Esther",
@@ -649,7 +649,7 @@
     "Jardim Paulista",
     "Parque São Pedro"
   ],
-  "Engenheiro Coelho": [
+  "engenheiro-coelho": [
     "Centro",
     "Recanto dos Pássaros",
     "Residencial Lago Azul",
@@ -690,7 +690,7 @@
     "Jardim São Pedro",
     "Jardim Botânico I e II"
   ],
-  "Holambra": [
+  "holambra": [
     "Centro",
     "Condomínio Vila das Tulipas",
     "Residencial dos Imigrantes",
@@ -718,7 +718,7 @@
     "Van Gogh",
     "Chácaras Camanducaia"
   ],
-  "Morungaba": [
+  "morungaba": [
     "Centro",
     "Parque das Estâncias",
     "São Benedito",
@@ -751,7 +751,7 @@
     "Bairro dos Lopes",
     "Santa Helena"
   ],
-  "Pedreira": [
+  "pedreira": [
     "Centro",
     "Jardim Marajoara",
     "Jardim São Nilo",
@@ -793,7 +793,7 @@
     "Vila Cau",
     "Portal do Limoeiro"
   ],
-  "Santo Antônio de Posse": [
+  "santo-antonio-de-posse": [
     "Centro",
     "Vila Esperança",
     "Jardim Europa",

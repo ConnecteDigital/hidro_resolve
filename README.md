@@ -17,6 +17,7 @@ npm run build    # gera dist/
 | Telefone/WhatsApp, nome, tempo de chegada, Google Tag e GTM | `src/data/site.ts` |
 | Serviços (textos, FAQ, SEO) | `src/data/servicos.ts` |
 | Cidades atendidas | `src/data/cidades.ts` |
+| Bairros de cada cidade | `src/data/bairros-por-cidade.json` (lista legível em `docs/bairros-por-cidade.md`) |
 | Posts do blog | `src/content/blog/*.md` |
 | Fotos dos serviços | `fotos/<serviço>/` (ver `fotos/README.md`) |
 | Logo (PNG sem fundo) | `src/assets/logo.png` (site) e `public/logo.png` (Google/compartilhamento) |
