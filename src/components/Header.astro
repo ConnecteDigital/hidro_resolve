@@ -36,18 +36,34 @@ const grupos = cidadesPorGrupo();
       </div>
       <div class="nav-item has-sub">
         <a href="/areas-atendidas/" aria-haspopup="true">Cidades atendidas <span class="caret" aria-hidden="true"></span></a>
-        <div class="submenu submenu-areas">
-          <div class="submenu-zonas">
-            {grupos.map((g) => (
-              <div class:list={{ 'submenu-grupo-largo': g.cidades.length > 8 }}>
-                <p class="submenu-zona">{g.grupo}</p>
-                <ul>
-                  {g.cidades.map((c) => (
-                    <li><a href={cidadePath(c)} title={`Desentupidora em ${c.nome}`}><Icon name="pin" size={15} /> {c.nome}</a></li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+        <div class="submenu submenu-areas" data-menu-cidades>
+          <div class="mega">
+            <div class="mega-cidades">
+              {grupos.map((g) => (
+                <>
+                  <p class="submenu-zona">{g.grupo}</p>
+                  <ul>
+                    {g.cidades.map((c) => (
+                      <li>
+                        <a href={cidadePath(c)} data-cidade={c.slug} title={`Desentupidora em ${c.nome}`}>
+                          <Icon name="pin" size={15} /> {c.nome} <span class="mega-seta" aria-hidden="true">›</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ))}
+            </div>
+            <div class="mega-bairros" aria-live="polite">
+              <a class="mega-cidade-link" href={cidadePath(grupos[0].cidades[0])} data-mega-link>
+                <span>Ver página de&nbsp;<span data-mega-nome>{grupos[0].cidades[0].nome}</span></span>
+                <span class="mega-seta"><Icon name="arrow" size={16} /></span>
+              </a>
+              <p class="submenu-zona">Bairros de <span data-mega-nome>{grupos[0].cidades[0].nome}</span></p>
+              <ul class="mega-lista" data-mega-lista>
+                <li class="mega-carregando">Passe o mouse sobre uma cidade para ver os bairros.</li>
+              </ul>
+            </div>
           </div>
           <a class="submenu-all" href="/areas-atendidas/">Ver todas as cidades <Icon name="arrow" size={16} /></a>
         </div>
@@ -73,17 +89,22 @@ const grupos = cidadesPorGrupo();
           </details>
           <details class="mobile-sub">
             <summary>Cidades atendidas</summary>
-            <ul>
+            <div class="mobile-cidades">
               {grupos.map((g) => (
                 <>
-                  <li class="mobile-zona">{g.grupo}</li>
+                  <p class="mobile-zona">{g.grupo}</p>
                   {g.cidades.map((c) => (
-                    <li><a href={cidadePath(c)}><Icon name="pin" size={16} /> Desentupidora em {c.nome}</a></li>
+                    <details class="mobile-cidade" data-cidade={c.slug}>
+                      <summary><Icon name="pin" size={16} /> {c.nome}</summary>
+                      <ul data-mobile-lista>
+                        <li><a href={cidadePath(c)}><strong>Ver página de {c.nome}</strong></a></li>
+                      </ul>
+                    </details>
                   ))}
                 </>
               ))}
-              <li><a href="/areas-atendidas/"><strong>Ver todas as cidades</strong></a></li>
-            </ul>
+              <a class="mobile-todas" href="/areas-atendidas/"><strong>Ver todas as cidades</strong></a>
+            </div>
           </details>
           <a href="/blog/">Blog</a>
           <a href={site.tel}><Icon name="phone" size={18} /> Ligar: {site.phoneDisplay}</a>
@@ -100,6 +121,61 @@ const grupos = cidadesPorGrupo();
     document.addEventListener('click', (e) => {
       if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
     });
-    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+    menu.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('a')) menu.open = false;
+    });
   }
+
+  // Bairros de cada cidade: baixados uma vez, quando o menu de cidades é usado.
+  type Dados = Record<string, { nome: string; url: string; bairros: [string, string][] }>;
+  let pedido: Promise<Dados> | null = null;
+  const carregar = () => (pedido ??= fetch('/menu-bairros.json').then((r) => r.json() as Promise<Dados>));
+
+  const item = (nome: string, url: string) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = url;
+    a.textContent = nome;
+    li.append(a);
+    return li;
+  };
+
+  // Computador: lista de cidades à esquerda, bairros da cidade escolhida à direita.
+  const mega = document.querySelector<HTMLElement>('[data-menu-cidades]');
+  if (mega) {
+    const lista = mega.querySelector<HTMLUListElement>('[data-mega-lista]')!;
+    const link = mega.querySelector<HTMLAnchorElement>('[data-mega-link]')!;
+    const nomes = mega.querySelectorAll<HTMLElement>('[data-mega-nome]');
+    const links = mega.querySelectorAll<HTMLAnchorElement>('[data-cidade]');
+    let ativa = '';
+    const mostrar = async (slug: string) => {
+      if (slug === ativa) return;
+      ativa = slug;
+      links.forEach((a) => a.classList.toggle('is-active', a.dataset.cidade === slug));
+      const dados = await carregar();
+      const c = dados[slug];
+      if (!c || ativa !== slug) return;
+      link.href = c.url;
+      nomes.forEach((n) => (n.textContent = c.nome));
+      lista.replaceChildren(...c.bairros.map(([n, u]) => item(n, u)));
+      lista.scrollTop = 0;
+    };
+    links.forEach((a) => {
+      a.addEventListener('mouseenter', () => mostrar(a.dataset.cidade!));
+      a.addEventListener('focus', () => mostrar(a.dataset.cidade!));
+    });
+    const abrir = () => mostrar(ativa || links[0].dataset.cidade!);
+    mega.parentElement!.addEventListener('mouseenter', abrir);
+    mega.parentElement!.addEventListener('focusin', abrir);
+  }
+
+  // Celular: cada cidade abre a sua lista de bairros, com o link da cidade no topo.
+  document.querySelectorAll<HTMLDetailsElement>('.mobile-cidade').forEach((d) => {
+    d.addEventListener('toggle', async () => {
+      if (!d.open || d.dataset.carregado) return;
+      d.dataset.carregado = '1';
+      const c = (await carregar())[d.dataset.cidade!];
+      if (c) d.querySelector('[data-mobile-lista]')!.append(...c.bairros.map(([n, u]) => item(n, u)));
+    });
+  });
 </script>

@@ -361,10 +361,18 @@ p { margin: 0 0 1em; }
 .submenu a svg { color: var(--cyan-300); flex: none; }
 .submenu-servicos { width: min(720px, 92vw); }
 .submenu-servicos ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 8px; }
-.submenu-areas { width: min(760px, 92vw); }
-.submenu-zonas { display: grid; grid-template-columns: 1fr 2fr; gap: 6px 12px; }
-.submenu-grupo-largo ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 8px; }
+.submenu-areas { width: min(980px, 94vw); }
+.mega { display: grid; grid-template-columns: 250px 1fr; gap: 12px; }
+.mega-cidades, .mega-lista { max-height: min(62vh, 560px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.mega-cidades { padding-right: 6px; border-right: 1px solid rgba(255, 255, 255, .08); }
 .submenu-areas a { padding: 7px 12px; }
+.mega-cidades a.is-active { background: rgba(32, 168, 255, .18); color: #fff; }
+.mega-seta { margin-left: auto; color: var(--cyan-300); font-size: 1.2rem; line-height: 1; }
+.mega-bairros { min-width: 0; }
+.mega-cidade-link { gap: 0 !important; margin-bottom: 4px; background: rgba(32, 168, 255, .12); color: #fff !important; font-weight: 700 !important; }
+.mega-lista { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 6px; align-content: start; }
+.mega-lista a { font-size: .9rem; padding: 6px 10px; }
+.mega-carregando { padding: 8px 12px; color: #9fb7dd; font-size: .9rem; grid-column: 1 / -1; }
 .submenu-zona { margin: 6px 12px 4px; font: 700 .85rem/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan-300); }
 .submenu-all { margin-top: 8px; border-top: 1px solid rgba(255, 255, 255, .08); border-radius: 0 0 10px 10px !important; font-weight: 700 !important; color: #fff !important; }
 
@@ -434,3 +442,15 @@ body:has(.nav-mobile[open]) .float-cta { display: none; }
 
 /* âncoras não ficam atrás do cabeçalho fixo */
 section[id] { scroll-margin-top: 150px; }
+
+/* menu do celular: cidades com bairros */
+.mobile-cidades { margin: 4px 0 8px 14px; padding-left: 8px; border-left: 2px solid rgba(32, 168, 255, .35); }
+.mobile-cidade summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; color: #fff; font-weight: 500; font-size: .95rem; }
+.mobile-cidade summary::-webkit-details-marker { display: none; }
+.mobile-cidade summary svg { color: var(--cyan-300); flex: none; }
+.mobile-cidade summary::after { content: '+'; margin-left: auto; font: 800 1.2rem/1 var(--font-display); color: var(--cyan-300); }
+.mobile-cidade[open] summary::after { content: '–'; }
+.mobile-cidade[open] summary { background: rgba(255, 255, 255, .06); }
+.nav-mobile .mobile-cidade ul { list-style: none; margin: 2px 0 6px 18px; padding-left: 8px; border-left: 1px solid rgba(255, 255, 255, .12); }
+.nav-mobile .mobile-cidade a { padding: 7px 10px; font-weight: 500; font-size: .9rem; }
+.nav-mobile .mobile-todas { padding: 10px 12px; }
