@@ -39,11 +39,11 @@ const grupos = cidadesPorGrupo();
         <div class="submenu submenu-areas">
           <div class="submenu-zonas">
             {grupos.map((g) => (
-              <div>
+              <div class:list={{ 'submenu-grupo-largo': g.cidades.length > 8 }}>
                 <p class="submenu-zona">{g.grupo}</p>
                 <ul>
                   {g.cidades.map((c) => (
-                    <li><a href={cidadePath(c)}>Desentupidora em {c.nome}</a></li>
+                    <li><a href={cidadePath(c)} title={`Desentupidora em ${c.nome}`}><Icon name="pin" size={15} /> {c.nome}</a></li>
                   ))}
                 </ul>
               </div>

@@ -362,7 +362,9 @@ p { margin: 0 0 1em; }
 .submenu-servicos { width: min(720px, 92vw); }
 .submenu-servicos ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 8px; }
 .submenu-areas { width: min(760px, 92vw); }
-.submenu-zonas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; }
+.submenu-zonas { display: grid; grid-template-columns: 1fr 2fr; gap: 6px 12px; }
+.submenu-grupo-largo ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 8px; }
+.submenu-areas a { padding: 7px 12px; }
 .submenu-zona { margin: 6px 12px 4px; font: 700 .85rem/1 var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan-300); }
 .submenu-all { margin-top: 8px; border-top: 1px solid rgba(255, 255, 255, .08); border-radius: 0 0 10px 10px !important; font-weight: 700 !important; color: #fff !important; }
 

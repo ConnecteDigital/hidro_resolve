@@ -141,6 +141,69 @@ export const cidades: Cidade[] = [
     bairros: [],
     vizinhas: ['Hortolândia', 'Campinas', 'Indaiatuba', 'Elias Fausto'],
   },
+  {
+    slug: 'artur-nogueira',
+    nome: 'Artur Nogueira',
+    grupo: 'Região de Campinas',
+    sobre:
+      'Artur Nogueira cresceu com loteamentos residenciais novos em volta do centro e ainda tem muitas chácaras na zona rural. Atendemos desentupimento de pia, vaso, ralo e esgoto nas casas da cidade e limpeza de fossa séptica nas chácaras e sítios sem rede de esgoto.',
+    bairros: [],
+    vizinhas: ['Cosmópolis', 'Engenheiro Coelho', 'Holambra', 'Santo Antônio de Posse'],
+  },
+  {
+    slug: 'cosmopolis',
+    nome: 'Cosmópolis',
+    grupo: 'Região de Campinas',
+    sobre:
+      'Cosmópolis é uma cidade de casas térreas e sobrados, com comércio forte no centro e bairros residenciais que se espalham em direção à zona rural. Atendemos 24 horas desentupimento de esgoto e de caixa de gordura em residências e comércios, além de limpa fossa nas propriedades afastadas.',
+    bairros: [],
+    vizinhas: ['Paulínia', 'Artur Nogueira', 'Americana', 'Holambra'],
+  },
+  {
+    slug: 'engenheiro-coelho',
+    nome: 'Engenheiro Coelho',
+    grupo: 'Região de Campinas',
+    sobre:
+      'Engenheiro Coelho é uma cidade pequena e tranquila, conhecida pelo campus universitário adventista e pelas chácaras da zona rural. Atendemos residências, repúblicas, comércios e chácaras com desentupimento, hidrojateamento e limpeza de fossa.',
+    bairros: [],
+    vizinhas: ['Artur Nogueira', 'Cosmópolis', 'Limeira', 'Conchal'],
+  },
+  {
+    slug: 'holambra',
+    nome: 'Holambra',
+    grupo: 'Região de Campinas',
+    sobre:
+      'Holambra, a cidade das flores, recebe muitos visitantes na Expoflora e tem restaurantes, pousadas, condomínios e propriedades rurais de cultivo. Atendemos desentupimento e limpeza de caixa de gordura em restaurantes e pousadas e limpa fossa em chácaras e áreas rurais.',
+    bairros: [],
+    vizinhas: ['Jaguariúna', 'Santo Antônio de Posse', 'Artur Nogueira', 'Cosmópolis'],
+  },
+  {
+    slug: 'morungaba',
+    nome: 'Morungaba',
+    grupo: 'Região de Campinas',
+    sobre:
+      'Morungaba é uma cidade serrana e pequena, com centro histórico, casas de campo e muitos sítios e chácaras. Como boa parte dos imóveis rurais usa fossa, o limpa fossa é muito procurado, junto com o desentupimento de pia, vaso e esgoto no centro.',
+    bairros: [],
+    vizinhas: ['Itatiba', 'Pedreira', 'Amparo', 'Campinas'],
+  },
+  {
+    slug: 'pedreira',
+    nome: 'Pedreira',
+    grupo: 'Região de Campinas',
+    sobre:
+      'Pedreira, a capital da porcelana, tem comércio forte de louças e cerâmicas, fábricas e bairros residenciais nas encostas em volta do centro. Atendemos lojas, fábricas e residências com desentupimento de esgoto, rede e caixa de gordura, 24 horas.',
+    bairros: [],
+    vizinhas: ['Jaguariúna', 'Campinas', 'Amparo', 'Morungaba'],
+  },
+  {
+    slug: 'santo-antonio-de-posse',
+    nome: 'Santo Antônio de Posse',
+    grupo: 'Região de Campinas',
+    sobre:
+      'Santo Antônio de Posse é uma cidade pequena, com centro compacto, bairros residenciais e grande área rural. Atendemos desentupimento de pia, ralo, vaso e esgoto na área urbana e limpeza de fossa séptica em sítios e chácaras.',
+    bairros: [],
+    vizinhas: ['Jaguariúna', 'Holambra', 'Artur Nogueira', 'Pedreira'],
+  },
 ];
 
 export function cidadePath(c: Cidade) {
