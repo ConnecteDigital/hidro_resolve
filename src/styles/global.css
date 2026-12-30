@@ -454,3 +454,16 @@ section[id] { scroll-margin-top: 150px; }
 .nav-mobile .mobile-cidade ul { list-style: none; margin: 2px 0 6px 18px; padding-left: 8px; border-left: 1px solid rgba(255, 255, 255, .12); }
 .nav-mobile .mobile-cidade a { padding: 7px 10px; font-weight: 500; font-size: .9rem; }
 .nav-mobile .mobile-todas { padding: 10px 12px; }
+
+/* página de campanha (sem menu): botões no topo e rodapé enxuto */
+.campanha-cta { display: flex; gap: 10px; align-items: center; }
+.campanha-cta .btn-call { border-color: #fff; }
+@media (max-width: 480px) { .campanha-cta .btn span { display: none; } .campanha-cta .btn { padding: 10px 12px; } }
+.campanha-footer { padding-bottom: 120px; }
+.campanha-footer-inner { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; }
+.campanha-footer-inner .logo { height: 150px; width: auto; margin: 0; }
+.campanha-footer-inner > div { flex: 1 1 280px; }
+.cidades-campanha span { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); color: var(--ink); font-weight: 500; }
+.cidades-campanha svg { color: var(--blue-500); flex: none; }
+.cidades-campanha { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 700px) { .cidades-campanha { grid-template-columns: 1fr; } }

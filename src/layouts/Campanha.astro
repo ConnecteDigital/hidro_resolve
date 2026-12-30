@@ -1,0 +1,103 @@
+---
+// Layout de página de campanha (Google Ads): topo e rodapé enxutos, sem menu de cidades,
+// e telefone próprio da região em todos os botões. Fica fora do Google orgânico (noindex).
+import '@fontsource-variable/inter';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow-condensed/800.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Icon from '../components/Icon.astro';
+import GoogleTag from '../components/GoogleTag.astro';
+import GoogleTagManager from '../components/GoogleTagManager.astro';
+import { site, whatsappUrl, type Fone } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  fone: Fone;
+  mensagem: string;
+  regiao: string;
+  schema?: object[];
+}
+
+const { title, description, fone, mensagem, regiao, schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <GoogleTagManager part="head" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#06122b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og.jpg', site.url).href} />
+    {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <GoogleTag />
+  </head>
+  <body>
+    <GoogleTagManager part="body" />
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="topbar">
+        <div class="container topbar-inner">
+          <span><span class="pulse" aria-hidden="true"></span> Desentupidora 24 horas · atendimento emergencial em toda a {regiao}</span>
+          <a href={fone.tel} class="topbar-phone"><Icon name="phone" size={16} /> {fone.display}</a>
+        </div>
+      </div>
+      <div class="container header-inner">
+        <span class="brand" aria-label={site.name}><Logo height={104} eager /></span>
+        <div class="header-cta campanha-cta">
+          <a class="btn btn-call btn-sm" href={fone.tel}><Icon name="phone" size={18} /> <span>Ligar</span></a>
+          <a class="btn btn-wa btn-sm" href={whatsappUrl(mensagem, fone.digits)} target="_blank" rel="noopener">
+            <Icon name="whatsapp" size={18} /> <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="conteudo">
+      <slot />
+    </main>
+
+    <footer class="site-footer campanha-footer">
+      <div class="container campanha-footer-inner">
+        <Logo height={150} />
+        <div>
+          <p>Desentupidora e limpa fossa 24 horas em toda a {regiao}. Atendimento emergencial, todos os dias, inclusive feriados.</p>
+          <ul class="footer-contact">
+            <li><a href={whatsappUrl(mensagem, fone.digits)} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp</a></li>
+            <li><a href={fone.tel}><Icon name="phone" size={18} /> {fone.display}</a></li>
+            <li><Icon name="clock" size={18} /> Aberto 24 horas, todos os dias</li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>© {year} {site.name}. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <div class="float-cta">
+      <a class="float-call" href={fone.tel} aria-label="Ligar agora">
+        <Icon name="phone" size={22} /> <span>Ligar</span>
+      </a>
+      <a class="float-wa" href={whatsappUrl(mensagem, fone.digits)} target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+        <Icon name="whatsapp" size={30} /> <span>WhatsApp</span>
+      </a>
+    </div>
+  </body>
+</html>

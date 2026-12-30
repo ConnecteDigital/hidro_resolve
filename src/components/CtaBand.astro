@@ -1,17 +1,19 @@
 ---
 import CtaButtons from './CtaButtons.astro';
-import { site } from '../data/site';
+import { site, type Fone } from '../data/site';
 
 interface Props {
   title?: string;
   text?: string;
   message?: string;
+  fone?: Fone;
 }
 
 const {
   title = 'Entupiu? Chame agora',
   text = `Desentupidora 24 horas, atendimento emergencial. Chegamos em até ${site.arrivalMinutes} minutos.`,
   message,
+  fone,
 } = Astro.props;
 ---
 
@@ -21,6 +23,6 @@ const {
       <h2>{title}</h2>
       <p>{text}</p>
     </div>
-    <CtaButtons message={message} />
+    <CtaButtons message={message} fone={fone} />
   </div>
 </section>

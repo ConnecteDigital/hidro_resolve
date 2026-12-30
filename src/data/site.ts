@@ -22,8 +22,18 @@ export const site = {
 
 export const DEFAULT_WHATSAPP_MESSAGE = 'Olá! Vim pelo site da Hidro Resolve e preciso de uma desentupidora.';
 
-export function whatsappUrl(message: string = DEFAULT_WHATSAPP_MESSAGE) {
-  return `https://api.whatsapp.com/send?phone=${site.phoneDigits}&text=${encodeURIComponent(message)}`;
+export function whatsappUrl(message: string = DEFAULT_WHATSAPP_MESSAGE, phoneDigits: string = site.phoneDigits) {
+  return `https://api.whatsapp.com/send?phone=${phoneDigits}&text=${encodeURIComponent(message)}`;
+}
+
+// Telefone em todos os formatos a partir dos dígitos (55 + DDD + número)
+export interface Fone {
+  digits: string;
+  display: string;
+  tel: string;
+}
+export function fone(digits: string): Fone {
+  return { digits, display: `(${digits.slice(2, 4)}) ${digits.slice(4, 9)}-${digits.slice(9)}`, tel: `tel:+${digits}` };
 }
 
 // Tag do Google (gtag.js). Deixe vazio até ter o ID (ex.: 'G-XXXXXXX' ou 'AW-XXXXXXX').

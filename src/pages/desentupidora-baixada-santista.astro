@@ -1,0 +1,197 @@
+---
+// Página de campanha Google Ads: Hidro Resolve na Baixada Santista (DDD 13).
+import Campanha from '../layouts/Campanha.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import Icon from '../components/Icon.astro';
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import { servicos } from '../data/servicos';
+import { fotoDoServico } from '../data/fotos';
+import { faqSchema } from '../data/schema';
+import { baixada } from '../data/baixada';
+
+const { fone, mensagem, regiao, cidades } = baixada;
+const fotoHero = fotoDoServico('desentupimento-de-esgoto');
+const fotoSobre = fotoDoServico('limpeza-de-fossa');
+const listaCidades = `${cidades.slice(0, -1).join(', ')} e ${cidades.at(-1)}`;
+
+const faq = [
+  {
+    q: 'A desentupidora atende 24 horas na Baixada Santista?',
+    a: `Sim. Atendemos 24 horas por dia, 7 dias por semana, inclusive madrugadas, fins de semana e feriados, em toda a ${regiao}.`,
+  },
+  {
+    q: 'Quais cidades vocês atendem?',
+    a: `Atendemos as 9 cidades da ${regiao}: ${listaCidades}.`,
+  },
+  {
+    q: 'Vocês fazem limpeza de fossa?',
+    a: 'Sim. Fazemos limpa fossa com caminhão a vácuo em casas, condomínios, comércios e empresas, além de limpeza de caixa de gordura.',
+  },
+  {
+    q: 'Vocês atendem prédios e condomínios?',
+    a: 'Sim. Fazemos desentupimento de coluna de esgoto e de gordura, limpeza de rede e hidrojateamento em prédios residenciais e comerciais.',
+  },
+  {
+    q: 'Precisa quebrar piso ou parede para desentupir?',
+    a: 'Na grande maioria dos casos, não. Usamos máquinas rotativas e hidrojateamento, que alcançam a obstrução por dentro da tubulação. Só abrimos piso ou parede quando não há outro jeito, e com o seu aceite.',
+  },
+  {
+    q: 'Como chamo a desentupidora?',
+    a: `É só ligar ou chamar no WhatsApp no ${fone.display}. Conte o que está acontecendo, de preferência com uma foto ou vídeo, e a equipe sai na hora.`,
+  },
+];
+
+const empresa = {
+  '@context': 'https://schema.org',
+  '@type': 'Plumber',
+  name: `${site.name} ${regiao}`,
+  url: new URL(baixada.path, site.url).href,
+  logo: `${site.url}/logo.png`,
+  image: `${site.url}/og.jpg`,
+  telephone: `+${fone.digits}`,
+  priceRange: '$$',
+  address: { '@type': 'PostalAddress', addressLocality: 'Santos', addressRegion: 'SP', addressCountry: 'BR' },
+  areaServed: cidades.map((c) => ({ '@type': 'City', name: `${c} - SP` })),
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  },
+};
+---
+
+<Campanha
+  title="Desentupidora 24 Horas na Baixada Santista | Atendimento Emergencial | Hidro Resolve"
+  description={`Desentupidora 24h em Santos, São Vicente, Guarujá, Praia Grande e toda a Baixada Santista. Pia, vaso, ralo, esgoto, hidrojateamento e limpa fossa. Ligue ${fone.display}.`}
+  fone={fone}
+  mensagem={mensagem}
+  regiao={regiao}
+  schema={[empresa, faqSchema(faq)]}
+>
+  <section class="hero hero-home">
+    {fotoHero && <Image class="hero-bg" src={fotoHero.src} alt="" widths={[480, 800, 1200, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />}
+    <div class="container hero-center">
+      <span class="eyebrow">Atendimento emergencial · Toda a {regiao}</span>
+      <h1>Desentupidora 24 horas na {regiao}: <em>atendimento emergencial agora</em></h1>
+      <p class="hero-lead">Pia, vaso, ralo, esgoto ou fossa cheia em Santos, São Vicente, Guarujá, Praia Grande e região? A equipe sai na hora, a qualquer hora, sem quebra-quebra.</p>
+      <CtaButtons message={mensagem} fone={fone} />
+      <ul class="hero-badges">
+        <li><Icon name="clock" size={22} /> <span>Atendimento 24h</span></li>
+        <li><Icon name="pin" size={22} /> <span>Toda a {regiao}</span></li>
+        <li><Icon name="truck" size={22} /> <span>Limpa fossa</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="trust" aria-label="Diferenciais">
+    <div class="container trust-grid">
+      <div class="trust-item"><Icon name="clock" size={34} /><div><strong>24 horas</strong><span>Todos os dias, inclusive feriados</span></div></div>
+      <div class="trust-item"><Icon name="bolt" size={34} /><div><strong>Emergência</strong><span>A equipe sai na hora</span></div></div>
+      <div class="trust-item"><Icon name="jet" size={34} /><div><strong>Sem quebra-quebra</strong><span>Máquinas e hidrojateamento</span></div></div>
+      <div class="trust-item"><Icon name="pin" size={34} /><div><strong>9 cidades</strong><span>Toda a {regiao}</span></div></div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="servicos">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Nossos serviços</span>
+        <h2>Serviços de desentupidora na {regiao}</h2>
+        <p>Da pia entupida à limpeza de fossa: desentupimos e limpamos toda a parte de esgoto da sua casa, condomínio ou empresa.</p>
+      </div>
+      <div class="services-grid">
+        {
+          servicos.map((s) => {
+            const foto = fotoDoServico(s.slug);
+            return (
+              <div class="service-card has-photo">
+                {foto ? (
+                  <span class="service-photo"><Image src={foto.src} alt={foto.alt} widths={[320, 480, 640]} sizes="(max-width: 600px) 100vw, 300px" /></span>
+                ) : (
+                  <span class="service-photo service-photo-empty"><Icon name={s.icon} size={72} /></span>
+                )}
+                <span class="service-icon"><Icon name={s.icon} size={28} /></span>
+                <h3>{s.nome}</h3>
+                <p>{s.resumo}</p>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Do chamado ao esgoto correndo</h2>
+        <p>Sem enrolação: você chama, a gente chega e desentope.</p>
+      </div>
+      <div class="steps">
+        <div class="step-card">
+          <h3>Ligue ou chame no WhatsApp</h3>
+          <p>Conte o que está acontecendo no {fone.display}. Se puder, mande uma foto ou um vídeo do problema.</p>
+        </div>
+        <div class="step-card">
+          <h3>A equipe sai na hora</h3>
+          <p>Assim que você chama, a equipe já sai para o seu endereço na {regiao}, com o equipamento certo para o seu caso.</p>
+        </div>
+        <div class="step-card">
+          <h3>Desentupido e testado</h3>
+          <p>Desobstruímos, testamos o escoamento na sua frente e deixamos o local limpo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class:list={['container', { 'about-grid': fotoSobre }]}>
+      {fotoSobre && <div class="about-photo"><Image src={fotoSobre.src} alt={fotoSobre.alt} widths={[400, 600, 800]} sizes="(max-width: 900px) 100vw, 460px" /></div>}
+      <div>
+        <div class="section-head">
+          <span class="eyebrow">Por que a Hidro Resolve</span>
+          <h2>Desentupidora de confiança na {regiao}, a qualquer hora</h2>
+          <p>Equipe preparada para resolver desde um ralo entupido até a coluna de prédio, a rede de condomínio e o esgotamento de fossa.</p>
+        </div>
+        <div class="features">
+          <div class="feature"><Icon name="clock" size={30} /><div><h3>Plantão 24 horas</h3><p>Entupimento não espera horário comercial. Atendemos de madrugada, fins de semana e feriados.</p></div></div>
+          <div class="feature"><Icon name="building" size={30} /><div><h3>Prédios e condomínios</h3><p>Desentupimento de coluna, rede e caixa de gordura em prédios residenciais e comerciais da orla e de toda a região.</p></div></div>
+          <div class="feature"><Icon name="jet" size={30} /><div><h3>Equipamento certo</h3><p>Máquinas de cabo rotativo, hidrojateamento e caminhão limpa fossa para cada tipo de serviço.</p></div></div>
+          <div class="feature"><Icon name="check" size={30} /><div><h3>Sem quebra-quebra</h3><p>Desentupimos por dentro da tubulação. Só abrimos piso ou parede quando não há outro jeito, e com o seu aceite.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Entupiu? Chame agora" text={`Desentupidora 24 horas, atendimento emergencial em toda a ${regiao}.`} message={mensagem} fone={fone} />
+
+  <section class="section section-soft" id="cidades">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Cidades atendidas</span>
+        <h2>Atendemos toda a {regiao}</h2>
+        <p>Equipe de plantão nas 9 cidades da região, do litoral norte ao litoral sul.</p>
+      </div>
+      <ul class="bairros-grid cidades-campanha">
+        {cidades.map((c) => <li><span><Icon name="pin" size={16} /> Desentupidora em {c}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 860px">
+      <div class="section-head">
+        <span class="eyebrow">Dúvidas frequentes</span>
+        <h2>Perguntas sobre desentupidora na {regiao}</h2>
+      </div>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <CtaBand title="Precisa de uma desentupidora agora?" text={`Ligue ou chame no WhatsApp: ${fone.display}. Atendimento 24 horas em toda a ${regiao}.`} message={mensagem} fone={fone} />
+</Campanha>

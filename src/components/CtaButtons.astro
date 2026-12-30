@@ -1,20 +1,23 @@
 ---
 import Icon from './Icon.astro';
-import { site, whatsappUrl } from '../data/site';
+import { site, whatsappUrl, type Fone } from '../data/site';
 
 interface Props {
   message?: string;
   size?: 'md' | 'lg';
+  // Telefone de outra região (ex.: página da Baixada Santista). Padrão: o telefone do site.
+  fone?: Fone;
 }
 
-const { message, size = 'lg' } = Astro.props;
+const { message, size = 'lg', fone } = Astro.props;
+const f = fone ?? { digits: site.phoneDigits, display: site.phoneDisplay, tel: site.tel };
 ---
 
 <div class="cta-buttons">
-  <a class={`btn btn-wa btn-${size}`} href={whatsappUrl(message)} target="_blank" rel="noopener">
+  <a class={`btn btn-wa btn-${size}`} href={whatsappUrl(message, f.digits)} target="_blank" rel="noopener">
     <Icon name="whatsapp" size={22} /> Chamar no WhatsApp
   </a>
-  <a class={`btn btn-call btn-${size}`} href={site.tel}>
-    <Icon name="phone" size={20} /> Ligar {site.phoneDisplay}
+  <a class={`btn btn-call btn-${size}`} href={f.tel}>
+    <Icon name="phone" size={20} /> Ligar {f.display}
   </a>
 </div>
